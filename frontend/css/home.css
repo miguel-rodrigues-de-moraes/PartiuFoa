@@ -459,6 +459,13 @@ a {
 
 /* <--- RESPONSIVIDADE ---> */
 
+@media (width > 1024px) {
+    .conteudo-principal {
+        /* Com 1120px de conteúdo e 74px de cada lado, a margem natural já basta. */
+        padding-right: clamp(0px, calc(1268px - 100%), 50px);
+    }
+}
+
 @media (640px < width <= 1024px) {
     .conteudo-principal {
         padding-right: 66px;

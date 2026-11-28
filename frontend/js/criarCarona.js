@@ -11,6 +11,7 @@ const radioRecorrente = document.querySelector('#recorrente');
 
 const campoData = document.querySelector('#campo-data');
 const campoDias = document.querySelector('#campo-dias');
+const inputsDias = campoDias.querySelectorAll('input[name="dias"]');
 
 
 const inputPartida = formCriarCarona.elements.partida;
@@ -478,7 +479,7 @@ function validarVagasDisponiveis(vagasDisponiveis) {
 
     const vagas = Number(vagasDisponiveis)
 
-    if (vagas === 0) {
+    if (vagas < 1) {
 
         return {
             sucesso: false,
@@ -486,14 +487,7 @@ function validarVagasDisponiveis(vagasDisponiveis) {
         };
     }
 
-    if (vagas.length > 1) {
-        return {
-            sucesso: false,
-            mensagem: 'Quantidade de vagaas inválidas!',
-        };
-    }
-
-    if (vagas > 4) {
+    if (!Number.isInteger(vagas) || vagas > 4) {
         return {
             sucesso: false,
             mensagem: 'Quantidade de vagas inválidas!',
@@ -518,7 +512,7 @@ function validarValorCarona(valorCarona) {
 
     const valorValidar = Number(valorTexto.replace('R$', '').trim().replace(',', '.'));
 
-    if (isNaN(valorValidar)) {
+    if (!Number.isFinite(valorValidar)) {
         return {
             sucesso: false,
             mensagem: 'Digite um valor válido!'
@@ -576,6 +570,8 @@ function validarForms() {
     return validarInputPartida.sucesso &&
         validarInputDestino.sucesso &&
         validarInputPontoReferencia.sucesso &&
+        validarInputVagas.sucesso &&
+        validarInputValor.sucesso &&
         validarDataEHorario;
 }
 
@@ -583,6 +579,10 @@ radioRecorrente.addEventListener('change', alterarTipo);
 radioUmaData.addEventListener('change', alterarTipo);
 
 function alterarTipo() {
+    inputsDias.forEach(input => {
+        input.disabled = !radioRecorrente.checked;
+    });
+
     if (radioRecorrente.checked) {
         campoData.hidden = true;
 
@@ -590,7 +590,6 @@ function alterarTipo() {
         inputData.required = false;
 
         campoDias.hidden = false;
-        campoDias.disabled = false;
 
         removerErro(inputData);
         removerErro(inputHorario);
@@ -599,11 +598,10 @@ function alterarTipo() {
 
     } else {
         campoDias.hidden = true;
-        campoDias.disabled = true;
-        campoDias.required = false;
 
         campoData.hidden = false;
         inputData.disabled = false;
+        inputData.required = true;
 
         ultimoAlertaDataHorario = null;
     }

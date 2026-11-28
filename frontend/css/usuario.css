@@ -472,6 +472,14 @@ main {
     border-bottom: 1px solid var(--cor-borda);
 }
 
+.comentario-item-ultimo{
+    display: flex;
+    align-items: center;
+
+    gap: 15px;
+    padding: 15px 0px 0px 0px;
+}
+
 .comentario-foto {
     width: 54px;
     height: 54px;
@@ -839,7 +847,8 @@ main {
         font-size: 16px;
     }
 
-    .comentario-item {
+    .comentario-item,
+    .comentario-item-ultimo {
         align-items: flex-start;
 
         gap: 10px;

@@ -3,32 +3,29 @@ export function mostrarAlerta(mensagem, tipo = 'erro') {
     if (!container) return;
 
     const card = document.createElement('div');
-    card.classList.add('alerta-card');
+    card.className = 'alerta-card';
 
-    let icone = '';
-    if (tipo === 'erro') {
-        card.classList.add('alerta-erro');
-        icone = '<i class="fa-solid fa-circle-exclamation"></i>';
-    } else if (tipo === 'sucesso') {
-        card.classList.add('alerta-sucesso');
-        icone = '<i class="fa-solid fa-circle-check"></i>';
+    if (tipo === 'erro' || tipo === 'sucesso') {
+        card.classList.add(`alerta-${tipo}`);
+        const icone = document.createElement('i');
+        icone.className = tipo === 'erro' ? 'fa-solid fa-circle-exclamation' : 'fa-solid fa-circle-check';
+        card.appendChild(icone);
     }
 
-    card.innerHTML = `
-        ${icone}
-        <span>${mensagem}</span>
-        <button class="alerta-fechar" aria-label="Fechar">&times;</button>
-    `;
-
+    const texto = document.createElement('span');
+    texto.textContent = mensagem;
+    const fechar = document.createElement('button');
+    fechar.className = 'alerta-fechar';
+    fechar.setAttribute('aria-label', 'Fechar');
+    fechar.textContent = '×';
+    card.append(texto, fechar);
     container.appendChild(card);
 
-    card.querySelector('.alerta-fechar').addEventListener('click', () => {
+    const timer = setTimeout(() => card.remove(), 6000);
+    fechar.addEventListener('click', () => {
+        clearTimeout(timer);
         card.remove();
     });
-
-    setTimeout(() => {
-        card.remove();
-    }, 6000);
 }
 
 export function marcarErro(input) {

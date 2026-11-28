@@ -2,9 +2,11 @@ import { mostrarAlerta, marcarErro, removerErro } from "./functions/mostrarAlert
 
 // Funcionalidade do Olho
 
-const olho = document.querySelector('.icone-olho')
+const botaoOlho = document.querySelector('#botao-olho');
+const olho = botaoOlho.querySelector('.icone-olho');
+botaoOlho.setAttribute('aria-label', 'Mostrar senha');
 
-olho.addEventListener("click", function () {
+botaoOlho.addEventListener("click", function () {
 
     const inputSenha = document.querySelector("#campo-senha");
 
@@ -12,11 +14,13 @@ olho.addEventListener("click", function () {
         inputSenha.type = "text"
         olho.classList.remove("fa-eye-slash")
         olho.classList.add("fa-eye")
+        botaoOlho.setAttribute('aria-label', 'Ocultar senha');
     }
     else if (inputSenha.type === "text") {
         inputSenha.type = "password"
         olho.classList.remove("fa-eye")
         olho.classList.add("fa-eye-slash")
+        botaoOlho.setAttribute('aria-label', 'Mostrar senha');
     };
 });
 

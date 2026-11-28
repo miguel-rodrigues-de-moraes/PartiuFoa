@@ -2,22 +2,24 @@ import { mostrarAlerta, marcarErro, removerErro } from "./functions/mostrarAlert
 
 // Funcionalidade do botão de olho
 
-const olhos = document.querySelectorAll('.icone-olho');
+const botoesOlho = document.querySelectorAll('.botao-olho');
 
-olhos.forEach(olho => {
-    olho.addEventListener("click", function () {
+botoesOlho.forEach(botao => {
+    const olho = botao.querySelector('.icone-olho');
+    const inputSenha = botao.parentElement.querySelector('.caixa-senha');
+    botao.setAttribute('aria-label', 'Mostrar senha');
 
-        const caixaInput = olho.parentElement.parentElement;
-        const inputSenha = caixaInput.querySelector(".caixa-senha");
-
+    botao.addEventListener("click", function () {
         if (inputSenha.type === "password") {
             inputSenha.type = "text";
             olho.classList.remove("fa-eye-slash");
             olho.classList.add("fa-eye");
+            botao.setAttribute('aria-label', 'Ocultar senha');
         } else {
             inputSenha.type = "password";
             olho.classList.remove("fa-eye");
             olho.classList.add("fa-eye-slash");
+            botao.setAttribute('aria-label', 'Mostrar senha');
         };
     });
 });
@@ -104,15 +106,6 @@ formulario.addEventListener("submit", function (event) {
     matricula.value =
         matricula.value.trim()
 
-
-    const usuario = {
-        nomeCompleto: nome.value,
-        email: email.value,
-        matricula: matricula.value,
-        senha: senha.value,
-    };
-
-    console.log(usuario);
 
     mostrarAlerta("Cadastro realizado com sucesso!", 'sucesso')
     setTimeout(() => {
