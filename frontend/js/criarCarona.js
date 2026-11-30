@@ -145,14 +145,10 @@ formCriarCarona.addEventListener('submit', (e) => {
 
     carona.valorCarona = Number(carona.valorCarona.replace(',', '.').replace('R$', ''));
 
-    console.log(carona.partida);
-    console.log(carona.destino);
-    console.log(carona.pontoReferencia);
-    console.log(carona.tipoCarona);
-    console.log(carona.campoData);
-    console.log(carona.horario);
-    console.log(carona.dias);
-    console.log(carona.valorCarona)
+    mostrarAlerta('Carona criada com sucesso!', 'sucesso');
+    setTimeout(() => {
+        window.location.href = './home.html';
+    }, 1000);
 });
 
 function validarPartida(partidaDigitada) {
