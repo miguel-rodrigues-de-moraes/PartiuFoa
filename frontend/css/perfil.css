@@ -10,6 +10,7 @@
     --cor-borda: #b2b2b662;
     --cor-negativo: rgb(240, 228, 228);
     --cor-texto-negativo: rgb(94, 36, 36);
+    --cor-afirmativo: rgb(237 239 254);
 
     --fonte-principal: 'Outfit', Arial, Helvetica, sans-serif;
 }
@@ -420,7 +421,8 @@ main {
     gap: 40px;
 }
 
-.conquista-ruim {
+.conquista-ruim,
+.conquista-destaque {
     display: inline-flex;
     justify-content: center;
     align-items: center;
@@ -431,16 +433,25 @@ main {
     padding: 0 15px;
 
     border-radius: 25px;
-    color: var(--cor-texto-negativo);
-    background-color: var(--cor-negativo);
 
     font-size: 18px;
     font-weight: 400;
     line-height: 1.2;
 }
 
-.conquista-ruim-icone {
+.conquista-ruim-icone,
+.conquista-icone {
     padding-right: 10px;
+}
+
+.conquista-ruim {
+    color: var(--cor-texto-negativo);
+    background-color: var(--cor-negativo);
+}
+
+.conquista-destaque {
+    color: var(--cor-destaque);
+    background-color: var(--cor-afirmativo);
 }
 
 /* <--- DADOS DO CARRO ---> */
